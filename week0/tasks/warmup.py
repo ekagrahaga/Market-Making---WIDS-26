@@ -36,8 +36,14 @@ def count_sides(orders):
              count_sides([]) -> {"buy": 0, "sell": 0}
     """
     # TODO
-    raise NotImplementedError("warm-up: write count_sides")
-
+    buy = 0
+    sell = 0
+    for i in range(len(orders)):
+        if orders[i]["side"]=="buy":
+            buy = buy + orders[i]["qty"]
+        else:
+            sell = sell + orders[i]["qty"]
+    return {"buy": buy, "sell": sell}
 
 def best_quotes(bids, asks):
     """`bids` and `asks` are lists of prices people have quoted.
@@ -48,7 +54,21 @@ def best_quotes(bids, asks):
              best_quotes([], [101]) -> (None, 101)
     """
     # TODO
-    raise NotImplementedError("warm-up: write best_quotes")
+    bid = -1
+    ask = -1
+    if len(bids)!=0:
+        bid = max(bids)
+    if len(asks)!=0:
+        ask = min(asks)
+    if bid<0 and ask<0:
+        return(None,None)
+    elif bid<0:
+        return(None,ask)
+    elif(ask<0):
+        return(bid,None)
+    else:
+        return (bid,ask)
+
 
 
 def clean_prices(raw):
@@ -76,7 +96,7 @@ def returns(prices):
     Hint: prices[1:] and prices[:-1] are the array shifted by one.
     """
     # TODO
-    raise NotImplementedError("warm-up: write returns")
+    return (prices[1:]-prices[:-1])/prices[:-1]
 
 
 def moving_average(prices, window):
