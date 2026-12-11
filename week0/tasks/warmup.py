@@ -20,9 +20,11 @@ def total_cost(trades):
              total_cost([]) -> 0
     Hint: loop over the list and unpack each tuple:  for price, qty in trades:
     """
+    cost = 0
     # TODO
-    raise NotImplementedError("warm-up: write total_cost")
-
+    for i in range(len(trades)):
+        cost = cost + trades[i][0]*trades[i][1]
+    return cost
 
 def count_sides(orders):
     """`orders` is a list of dicts like {"side": "buy", "qty": 5}.

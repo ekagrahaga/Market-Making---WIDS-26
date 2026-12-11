@@ -17,7 +17,7 @@ def mid_price(bid, ask):
     Example: mid_price(400, 450) -> 425.0
     """
     # TODO
-    raise NotImplementedError("Task 1: write mid_price")
+    return (bid+ask)/2
 
 
 def spread(bid, ask):
@@ -26,7 +26,7 @@ def spread(bid, ask):
     Example: spread(400, 450) -> 50
     """
     # TODO
-    raise NotImplementedError("Task 1: write spread")
+    return ask-bid
 
 
 # ---------- Task 2: a price simulator ----------
