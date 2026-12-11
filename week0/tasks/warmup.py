@@ -128,7 +128,7 @@ def normalize(x):
     Example: normalize(np.array([1, 2, 3])) -> array([-1.2247, 0., 1.2247])
     """
     # TODO
-    raise NotImplementedError("warm-up: write normalize")
+    return (x-np.mean(x))/np.std(x)
 
 
 def max_drawdown(pnl):
